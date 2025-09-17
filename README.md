@@ -25,7 +25,7 @@ It was a learining project for me to get familier with Godot features after mige
 
 ### Download Pre-built Version
 
-You can download the latest release from the [Releases page](https://github.com/[username]/[repository]/releases).
+You can download the latest release from the [Releases page](https://github.com/Mahdiyar-Monemian/godot-topdown-shooter-minimal-endless/releases).
 
 ### System Requirements
 
