@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://ccijkda1lchyy"]
+
+[ext_resource type="PackedScene" uid="uid://cu2jpf0jyxb01" path="res://Scenes/Levels/level01_base.tscn" id="1_rn5gp"]
+[ext_resource type="TileSet" uid="uid://bh12ve07vke88" path="res://Tilesets/tileset.tres" id="2_810k7"]
+
+[node name="TileMap" type="TileMap"]
+tile_set = ExtResource("2_810k7")
+format = 2
+layer_0/tile_data = PackedInt32Array(131105, 2, 65536, 1179651, 2, 65536, 1048601, 2, 65536)
+
+[node name="Level" parent="." instance=ExtResource("1_rn5gp")]

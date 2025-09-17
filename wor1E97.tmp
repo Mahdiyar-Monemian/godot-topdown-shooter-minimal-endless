@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpbdmys1klkrp"]
+
+[ext_resource type="Script" path="res://world.gd" id="1_qbvtx"]
+[ext_resource type="PackedScene" uid="uid://dewrevtsydsqa" path="res://Scenes/player.tscn" id="1_s4ftq"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_qbvtx")
+
+[node name="Player" parent="." instance=ExtResource("1_s4ftq")]
+position = Vector2(56.6177, 73.0358)
+
+[connection signal="entered_portal" from="Player" to="." method="_on_player_entered_portal"]
+[connection signal="killed_all_enemies" from="Player" to="." method="_on_player_killed_all_enemies"]

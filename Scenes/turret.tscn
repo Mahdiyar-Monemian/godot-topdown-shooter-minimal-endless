@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://blpy2xwt6jg0a"]
+
+[ext_resource type="Script" uid="uid://c7d331cqy8tfs" path="res://Scripts/Turret.gd" id="1_n437v"]
+[ext_resource type="Texture2D" uid="uid://dxdnxftc74lbr" path="res://Sprite/turret.png" id="2_r8ltf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xmsp8"]
+radius = 9.0
+
+[node name="Turret" type="StaticBody2D"]
+script = ExtResource("1_n437v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_r8ltf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_xmsp8")
+
+[node name="FireRate" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true

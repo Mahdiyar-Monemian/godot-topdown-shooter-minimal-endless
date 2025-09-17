@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpbdmys1klkrp"]
+
+[ext_resource type="Script" uid="uid://cybms2xn3pt8k" path="res://Scripts/world.gd" id="1_5rlr0"]
+[ext_resource type="PackedScene" uid="uid://dewrevtsydsqa" path="res://Scenes/player.tscn" id="2_8x2o2"]
+[ext_resource type="Script" uid="uid://cwls1xprrcemt" path="res://Scenes/Score.gd" id="3_3gj55"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0e5r6"]
+font_size = 40
+font_color = Color(1, 0, 0.0156863, 1)
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_5rlr0")
+
+[node name="Player" parent="." instance=ExtResource("2_8x2o2")]
+position = Vector2(56.6177, 73.0358)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Score" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.830592
+anchor_right = 1.0
+anchor_bottom = 0.201705
+grow_horizontal = 0
+text = "12"
+label_settings = SubResource("LabelSettings_0e5r6")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_3gj55")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="entered_portal" from="Player" to="." method="_on_player_entered_portal"]
+[connection signal="killed_all_enemies" from="Player" to="." method="_on_player_killed_all_enemies"]

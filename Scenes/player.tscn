@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dewrevtsydsqa"]
+
+[ext_resource type="Script" uid="uid://gk0d3eamoryg" path="res://Scripts/Player.gd" id="1_8epms"]
+[ext_resource type="Texture2D" uid="uid://dr1vhpk2evqdj" path="res://Sprite/player.png" id="2_u0tab"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_puj48"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bo6re"]
+radius = 11.0454
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_8epms")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_u0tab")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_puj48")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_bo6re")
+
+[node name="FireRate" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

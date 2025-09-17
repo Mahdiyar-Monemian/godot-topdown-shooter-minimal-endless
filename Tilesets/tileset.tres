@@ -1,0 +1,46 @@
+[gd_resource type="TileSet" load_steps=12 format=3 uid="uid://bh12ve07vke88"]
+
+[ext_resource type="Texture2D" uid="uid://dr1vhpk2evqdj" path="res://Sprite/player.png" id="1_r4w8y"]
+[ext_resource type="PackedScene" uid="uid://clgbbo41356jq" path="res://Scenes/enemy.tscn" id="2_ob0i0"]
+[ext_resource type="PackedScene" uid="uid://blpy2xwt6jg0a" path="res://Scenes/turret.tscn" id="3_q0kct"]
+[ext_resource type="PackedScene" uid="uid://dewrevtsydsqa" path="res://Scenes/player.tscn" id="4_1l6nx"]
+[ext_resource type="PackedScene" uid="uid://dtm5dvvsswdr2" path="res://Scenes/portal.tscn" id="5_kydag"]
+[ext_resource type="Texture2D" uid="uid://xi4kq3d8uurx" path="res://Sprite/portal_broken.png" id="6_aopga"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_62fl0"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_3d6ei"]
+vertices = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ynbxy"]
+resource_name = "Wall"
+texture = ExtResource("1_r4w8y")
+0:0/next_alternative_id = 2
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_62fl0")
+0:0/1 = 1
+0:0/1/modulate = Color(0.937255, 1, 0.317647, 1)
+0:0/1/z_index = -1
+0:0/1/navigation_layer_0/polygon = SubResource("NavigationPolygon_3d6ei")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_q7x4h"]
+resource_name = "Scenes"
+scenes/1/scene = ExtResource("2_ob0i0")
+scenes/3/scene = ExtResource("3_q0kct")
+scenes/4/scene = ExtResource("4_1l6nx")
+scenes/5/scene = ExtResource("5_kydag")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rx03m"]
+texture = ExtResource("6_aopga")
+texture_region_size = Vector2i(28, 28)
+0:0/0 = 0
+
+[resource]
+physics_layer_0/collision_layer = 1
+navigation_layer_0/layers = 1
+sources/2 = SubResource("TileSetScenesCollectionSource_q7x4h")
+sources/1 = SubResource("TileSetAtlasSource_ynbxy")
+sources/4 = SubResource("TileSetAtlasSource_rx03m")
